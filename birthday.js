@@ -603,11 +603,11 @@
 
         // Rotating photos of Dianne in the circular portrait (each with custom face-centered framing)
         const diannePhotos = [
-            { src: "image/Dianne/0e2e9fe8-596c-4c12-a9e5-0db0caa458e1.jpg", pos: "50% 38%" },
-            { src: "image/Dianne/0e3f4129-3313-4ba2-bc2f-6bc5ca4aa6b3.jpg", pos: "72% 56%" },
-            { src: "image/Dianne/32b0518b-55e5-43d8-b077-0d64d59b5dca.jpg", pos: "66% 36%" },
-            { src: "image/Dianne/5a24c186-3771-4a65-b3bc-b13cedd766b5.jpg", pos: "50% 42%" },
-            { src: "image/Dianne/6681700a-26f2-45e6-a4ce-a8fea3b8f6d2.jpg", pos: "72% 48%" },
+            { src: "image/Dianne/0e2e9fe8-596c-4c12-a9e5-0db0caa458e1.jpg", pos: "50% -30%" },
+            { src: "image/Dianne/0e3f4129-3313-4ba2-bc2f-6bc5ca4aa6b3.jpg", pos: "120% 100%" },
+            { src: "image/Dianne/32b0518b-55e5-43d8-b077-0d64d59b5dca.jpg", pos: "100% -10%" },
+            { src: "image/Dianne/5a24c186-3771-4a65-b3bc-b13cedd766b5.jpg", pos: "50% 20%" },
+            { src: "image/Dianne/6681700a-26f2-45e6-a4ce-a8fea3b8f6d2.jpg", pos: "100% -30%" },
             { src: "image/Dianne/a40c3f3d-dcdf-43dd-8160-5db89d12d8ce.jpg", pos: "72% 28%" },
             { src: "image/Dianne/a5675433-a5d0-40e5-aff4-0c685447bbb6.jpg", pos: "52% 28%" },
             { src: "image/Dianne/a908ff35-d099-4500-b62c-23467d423b63.jpg", pos: "54% 38%" }
