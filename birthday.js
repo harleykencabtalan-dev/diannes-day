@@ -781,7 +781,7 @@
         return shapes[0];
     }
 
-    const COUNT = window.innerWidth < 600 ? 14 : 20;
+    const COUNT = window.innerWidth < 600 ? 10 : 18;
 
     for (let i = 0; i < COUNT; i++) {
         const shape = pickShape();
