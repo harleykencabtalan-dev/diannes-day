@@ -622,6 +622,7 @@
 
         function startPhotoSlideshow() {
             if (!diannePhoto || diannePhotos.length <= 1 || photoInterval) return;
+            diannePhoto.src = diannePhotos[photoIndex].src;
             diannePhoto.style.objectPosition = diannePhotos[photoIndex].pos;
             preloadPhoto(photoIndex + 1);
             photoInterval = setInterval(() => {
