@@ -610,22 +610,24 @@
             "image/Dianne/a5675433-a5d0-40e5-aff4-0c685447bbb6.jpg",
             "image/Dianne/a908ff35-d099-4500-b62c-23467d423b63.jpg"
         ];
-        diannePhotos.forEach((src) => {
-            const preload = new Image();
-            preload.src = src;
-        });
-
         let photoIndex = 0;
         let photoInterval = null;
 
+        function preloadPhoto(idx) {
+            const img = new Image();
+            img.src = diannePhotos[idx % diannePhotos.length];
+        }
+
         function startPhotoSlideshow() {
             if (!diannePhoto || diannePhotos.length <= 1 || photoInterval) return;
+            preloadPhoto(photoIndex + 1);
             photoInterval = setInterval(() => {
                 diannePhoto.classList.add("is-fading");
                 setTimeout(() => {
                     photoIndex = (photoIndex + 1) % diannePhotos.length;
                     diannePhoto.src = diannePhotos[photoIndex];
                     diannePhoto.classList.remove("is-fading");
+                    preloadPhoto(photoIndex + 1);
                 }, 520);
             }, 4000);
         }
@@ -777,7 +779,7 @@
         return shapes[0];
     }
 
-    const COUNT = 28;
+    const COUNT = window.innerWidth < 600 ? 14 : 20;
 
     for (let i = 0; i < COUNT; i++) {
         const shape = pickShape();
