@@ -316,6 +316,7 @@
     const cakeSvg = cakeWrapper ? cakeWrapper.querySelector("svg") : null;
     const candlesLayer = document.getElementById("candlesLayer");
     const candleCounter = document.getElementById("candleCounter");
+    const candleReminder = document.getElementById("candleReminder");
     const counterReel = document.getElementById("counterReel");
     const ambientGlow = document.querySelector(".cake-ambient-glow");
 
@@ -545,6 +546,7 @@
 
         function blowCandle(targetCandle) {
             if (!extinguishCandle(targetCandle)) return;
+            if (candleReminder) candleReminder.classList.add("is-hidden");
             playBlowSound();
             triggerWindGust();
             updateStatus();
