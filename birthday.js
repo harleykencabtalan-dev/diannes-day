@@ -634,31 +634,6 @@
             }
         }
 
-        function fitLetterToScreen() {
-            if (!messageModal || !letterBody) return;
-            const prevTransition = messageModal.style.transition;
-            const prevTransform = messageModal.style.transform;
-            messageModal.style.transition = "none";
-            messageModal.style.transform = "translate(-50%, -50%) scale(1)";
-
-            let size = window.innerWidth < 480 ? 16 : 18.5;
-            letterBody.style.lineHeight = "1.58";
-            letterBody.style.fontSize = `${size}px`;
-
-            // Shrink font size smoothly until all paragraphs fit inside the tall portrait sheet with zero cutoffs
-            while (letterBody.scrollHeight > letterBody.clientHeight && size > 9.5) {
-                size -= 0.5;
-                letterBody.style.fontSize = `${size}px`;
-                if (size < 13) {
-                    letterBody.style.lineHeight = "1.42";
-                }
-            }
-
-            messageModal.style.transform = prevTransform;
-            void messageModal.offsetWidth;
-            messageModal.style.transition = prevTransition;
-        }
-
         if (birthdayEnvelope && messageModal) {
             let pullTimer = null;
 
@@ -671,18 +646,12 @@
                 pullTimer = setTimeout(() => {
                     if (letterPage) letterPage.classList.add("is-letter-open");
                     messageModal.classList.remove("is-hidden");
-                    fitLetterToScreen();
+                    if (letterBody) letterBody.scrollTop = 0;
                     void messageModal.offsetWidth;
                     messageModal.classList.add("is-visible");
                     startPhotoSlideshow();
                 }, 180);
             };
-
-            window.addEventListener("resize", () => {
-                if (messageModal.classList.contains("is-visible")) {
-                    fitLetterToScreen();
-                }
-            });
 
             const closeMessageModal = () => {
                 if (pullTimer) clearTimeout(pullTimer);
