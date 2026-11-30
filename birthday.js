@@ -601,33 +601,35 @@
         const btnCloseMessage = document.getElementById("btnCloseMessage");
         const diannePhoto = document.getElementById("diannePhoto");
 
-        // Rotating photos of Dianne in the circular portrait (changes every 4 seconds)
+        // Rotating photos of Dianne in the circular portrait (each with custom face-centered framing)
         const diannePhotos = [
-            "image/Dianne/0e2e9fe8-596c-4c12-a9e5-0db0caa458e1.jpg",
-            "image/Dianne/0e3f4129-3313-4ba2-bc2f-6bc5ca4aa6b3.jpg",
-            "image/Dianne/32b0518b-55e5-43d8-b077-0d64d59b5dca.jpg",
-            "image/Dianne/5a24c186-3771-4a65-b3bc-b13cedd766b5.jpg",
-            "image/Dianne/6681700a-26f2-45e6-a4ce-a8fea3b8f6d2.jpg",
-            "image/Dianne/a40c3f3d-dcdf-43dd-8160-5db89d12d8ce.jpg",
-            "image/Dianne/a5675433-a5d0-40e5-aff4-0c685447bbb6.jpg",
-            "image/Dianne/a908ff35-d099-4500-b62c-23467d423b63.jpg"
+            { src: "image/Dianne/0e2e9fe8-596c-4c12-a9e5-0db0caa458e1.jpg", pos: "50% 38%" },
+            { src: "image/Dianne/0e3f4129-3313-4ba2-bc2f-6bc5ca4aa6b3.jpg", pos: "72% 56%" },
+            { src: "image/Dianne/32b0518b-55e5-43d8-b077-0d64d59b5dca.jpg", pos: "66% 36%" },
+            { src: "image/Dianne/5a24c186-3771-4a65-b3bc-b13cedd766b5.jpg", pos: "50% 42%" },
+            { src: "image/Dianne/6681700a-26f2-45e6-a4ce-a8fea3b8f6d2.jpg", pos: "72% 48%" },
+            { src: "image/Dianne/a40c3f3d-dcdf-43dd-8160-5db89d12d8ce.jpg", pos: "72% 28%" },
+            { src: "image/Dianne/a5675433-a5d0-40e5-aff4-0c685447bbb6.jpg", pos: "52% 28%" },
+            { src: "image/Dianne/a908ff35-d099-4500-b62c-23467d423b63.jpg", pos: "54% 38%" }
         ];
         let photoIndex = 0;
         let photoInterval = null;
 
         function preloadPhoto(idx) {
             const img = new Image();
-            img.src = diannePhotos[idx % diannePhotos.length];
+            img.src = diannePhotos[idx % diannePhotos.length].src;
         }
 
         function startPhotoSlideshow() {
             if (!diannePhoto || diannePhotos.length <= 1 || photoInterval) return;
+            diannePhoto.style.objectPosition = diannePhotos[photoIndex].pos;
             preloadPhoto(photoIndex + 1);
             photoInterval = setInterval(() => {
                 diannePhoto.classList.add("is-fading");
                 setTimeout(() => {
                     photoIndex = (photoIndex + 1) % diannePhotos.length;
-                    diannePhoto.src = diannePhotos[photoIndex];
+                    diannePhoto.src = diannePhotos[photoIndex].src;
+                    diannePhoto.style.objectPosition = diannePhotos[photoIndex].pos;
                     diannePhoto.classList.remove("is-fading");
                     preloadPhoto(photoIndex + 1);
                 }, 520);
