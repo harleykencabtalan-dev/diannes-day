@@ -615,6 +615,13 @@
         let photoIndex = 0;
         let photoInterval = null;
 
+        // Set the first photo immediately in JS so real browsers load it early,
+        // while keeping it hidden from link-preview scrapers that only read HTML.
+        if (diannePhoto && diannePhotos.length > 0) {
+            diannePhoto.src = diannePhotos[0].src;
+            diannePhoto.style.objectPosition = diannePhotos[0].pos;
+        }
+
         function preloadPhoto(idx) {
             const img = new Image();
             img.src = diannePhotos[idx % diannePhotos.length].src;
@@ -626,14 +633,20 @@
             diannePhoto.style.objectPosition = diannePhotos[photoIndex].pos;
             preloadPhoto(photoIndex + 1);
             photoInterval = setInterval(() => {
-                diannePhoto.classList.add("is-fading");
-                setTimeout(() => {
-                    photoIndex = (photoIndex + 1) % diannePhotos.length;
-                    diannePhoto.src = diannePhotos[photoIndex].src;
-                    diannePhoto.style.objectPosition = diannePhotos[photoIndex].pos;
-                    diannePhoto.classList.remove("is-fading");
-                    preloadPhoto(photoIndex + 1);
-                }, 520);
+                const nextIdx = (photoIndex + 1) % diannePhotos.length;
+                const nextItem = diannePhotos[nextIdx];
+                const loader = new Image();
+                loader.onload = () => {
+                    diannePhoto.classList.add("is-fading");
+                    setTimeout(() => {
+                        photoIndex = nextIdx;
+                        diannePhoto.src = nextItem.src;
+                        diannePhoto.style.objectPosition = nextItem.pos;
+                        diannePhoto.classList.remove("is-fading");
+                        preloadPhoto(photoIndex + 1);
+                    }, 520);
+                };
+                loader.src = nextItem.src;
             }, 4000);
         }
 
